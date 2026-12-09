@@ -16,6 +16,6 @@ window.TAKLIF_CONFIG = {
   price: "",           // masalan: "100 000 so'm"
   card: "",            // masalan: "8600 1234 5678 9012"
   cardOwner: "",       // masalan: "N. Karimova"
-  admin: "",           // admin Telegram username, @ belgisisiz
+  admin: "Kar1mova_n",           // admin Telegram username, @ belgisisiz
   telegram: { bot: "", app: "" }
 };
