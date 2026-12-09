@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin — Taklifnoma</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top"><div class="logo">💌 Admin</div><span style="flex:1"></span><button class="btn ghost small" id="out" hidden>Chiqish</button></header>
+<div class="view" id="v-login" hidden>
+  <form class="login" id="lf">
+    <h2 style="margin:0">Admin kirishi</h2>
+    <input name="email" type="email" placeholder="Email" required autocomplete="username">
+    <input name="pass" type="password" placeholder="Parol" required autocomplete="current-password">
+    <button class="btn">Kirish</button>
+    <p class="err" id="lerr"></p>
+  </form>
+</div>
+<div class="view" id="v-noadmin" hidden>
+  <div class="pay"><h3>Siz hali admin emassiz</h3>
+    <p>Firebase konsolida <b>Realtime Database → Data</b> bo'limida <code>admins</code> ichiga quyidagi kalitni <code>true</code> qiymat bilan qo'shing:</p>
+    <p><code id="myuid" style="font-size:15px;word-break:break-all"></code> <button class="btn small" id="cuid">Nusxalash</button></p>
+    <p class="muted">Qo'shgach, sahifani yangilang.</p></div>
+</div>
+<div class="view" id="v-admin" hidden>
+  <div class="stats" id="stats"></div>
+  <div class="adm-bar">
+    <input id="q" placeholder="Kod yoki ism bo'yicha qidirish">
+    <select id="flt"><option value="wait">To'lov kutilmoqda</option><option value="draft">Namunalar</option><option value="paid">Faol (to'langan)</option><option value="all">Hammasi</option></select>
+  </div>
+  <div class="list" id="orders"><p class="muted">Yuklanmoqda…</p></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="js/config.js"></script>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "rules": {
+    "admins": {
+      "$uid": { ".read": "auth != null && auth.uid === $uid" }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "invites": { "$id": { ".validate": "newData.isNumber()" } }
+      }
+    },
+    "invites": {
+      "$id": {
+        ".read": true,
+        ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || (!data.exists() && newData.child('owner').val() === auth.uid) || (data.child('owner').val() === auth.uid && newData.child('owner').val() === auth.uid))",
+        ".validate": "newData.hasChildren(['owner', 'd']) && $id.length >= 6 && $id.length <= 12",
+        "d": {
+          "photos": {
+            "$n": { ".validate": "newData.isString() && newData.val().beginsWith('data:image/') && newData.val().length < 350000" }
+          },
+          "text": { ".validate": "newData.isString() && newData.val().length <= 2000" }
+        }
+      }
+    },
+    "meta": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".indexOn": ["created"],
+      "$id": {
+        ".read": true,
+        ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || (!data.exists() && newData.child('owner').val() === auth.uid && newData.child('status').val() === 'draft') || (data.child('owner').val() === auth.uid && newData.child('owner').val() === auth.uid && newData.child('status').val() === data.child('status').val() && newData.child('paidAt').val() === data.child('paidAt').val()))",
+        ".validate": "newData.hasChildren(['owner', 'status', 'created'])",
+        "status": { ".validate": "newData.val() === 'draft' || newData.val() === 'paid'" },
+        "title": { ".validate": "newData.isString() && newData.val().length <= 120" }
+      }
+    },
+    "rsvp": {
+      "$id": {
+        ".read": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('invites').child($id).child('owner').val() === auth.uid)",
+        ".write": "auth != null && (root.child('admins').child(auth.uid).val() === true || root.child('invites').child($id).child('owner').val() === auth.uid) && !newData.exists()",
+        "$r": {
+          ".write": "auth != null && !data.exists() && root.child('meta').child($id).child('status').val() === 'paid'",
+          ".validate": "newData.hasChildren(['name', 'count', 'go', 't']) && newData.child('name').isString() && newData.child('name').val().length <= 60 && newData.child('count').isNumber() && newData.child('count').val() >= 1 && newData.child('count').val() <= 20 && newData.child('go').isBoolean() && (!newData.child('msg').exists() || (newData.child('msg').isString() && newData.child('msg').val().length <= 300))"
+        }
+      }
+    }
+  }
+}
