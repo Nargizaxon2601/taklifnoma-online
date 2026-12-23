@@ -176,3 +176,13 @@ body.w-lock { overflow: hidden; }
 @keyframes wFlapW { from { transform: scaleY(1); } to { transform: scaleY(-.5); } }
 @keyframes wStamp { from { opacity: 0; transform: scale(2) rotate(-12deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
 @media (prefers-reduced-motion: reduce) { .welcome *, .welcome { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }
+
+/* ===== Premium shablon kartasi (jonli ko'rinish) ===== */
+.tprev.pmv { position: relative; display: block; padding: 0; background: #111; aspect-ratio: 390 / 844; }
+.pmv-in { position: absolute; left: 0; top: 0; width: 390px; transform-origin: 0 0; transform: scale(var(--s, .44)); pointer-events: none; }
+.pmv .inv { min-height: 0; }
+.pmv .hero.pmh { min-height: 844px !important; }
+.pmv .badge { position: absolute; z-index: 5; top: 8px; left: 8px; padding: 4px 9px; border-radius: 99px; background: linear-gradient(135deg, #fbe7b0, #c9973e); color: #3a2a10;
+  font: 800 9.5px/1 Montserrat, sans-serif; letter-spacing: .08em; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.tcard.prem .tname::before { content: "✦ "; color: var(--ac); }
+.pmv .ic small { text-transform: none; letter-spacing: 0; font-family: inherit; }

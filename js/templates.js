@@ -2,8 +2,12 @@
 
 export const TYPES = [
   { id: 'nikoh', name: "Nikoh to'yi", icon: '💍', pair: true, caption: "Nikoh to'yiga taklifnoma",
+    lead: "Baxtimizning muhim kuni — nikoh to'yimizda siz aziz mehmonlarimizni birga bo'lishga taklif etamiz!",
+    leadLong: "Sizni farzandlarimizning nikoh to'yi munosabati bilan o'tkaziladigan marosimga taklif etamiz.",
     text: "Hurmatli mehmon! Sizni farzandlarimizning nikoh to'yi munosabati bilan o'tkaziladigan bazmimizga lutfan taklif etamiz. Ushbu quvonchli kunimizni biz bilan birga baham ko'rishingizdan mamnun bo'lamiz." },
   { id: 'fotiha', name: "Fotiha to'y", icon: '💐', pair: true, caption: "Fotiha to'yiga taklifnoma",
+    lead: "Hayotimizning quvonchli kuni — fotiha to'yimizda siz aziz mehmonlarimizni birga bo'lishga taklif etamiz!",
+    leadLong: "Sizni farzandlarimizning fotiha to'yi munosabati bilan o'tkaziladigan marosimga taklif etamiz.",
     text: "Hurmatli mehmon! Sizni farzandlarimizning fotiha to'yiga lutfan taklif etamiz. Tashrifingiz bizga quvonch bag'ishlaydi." },
   { id: 'tugilgan', name: "Tug'ilgan kun", icon: '🎂', age: true, caption: "Tug'ilgan kunga taklifnoma",
     text: "Aziz do'stim! Sizni tug'ilgan kunim munosabati bilan o'tkaziladigan bayram kechasiga taklif qilaman. Kelishingizni intiqlik bilan kutaman!" },
@@ -20,6 +24,16 @@ export const typeById = (id) => TYPES.find((t) => t.id === id) || TYPES[0];
 
 // deco: ornament turi; fx: uchib yuruvchi bezak; head/body: shriftlar
 export const THEMES = [
+  // ---- Premium (o'z sahnasi va animatsiyalari bor: js/premium.js, css/premium.css) ----
+  { id: 'ipak', name: 'Zamonaviy Premium', premium: true, scene: 'ipak', for: ['nikoh', 'fotiha'],
+    bg: '#17120e', paper: '#fbf5ea', ink: '#2e2620', accent: '#b8893b', soft: '#efe3cf',
+    head: "'Great Vibes', cursive", body: "'Cormorant Garamond', serif", deco: 'flourish', fx: 'sparkle' },
+  { id: 'samarqand', name: 'Milliy — Samarqand', premium: true, scene: 'koshin', for: ['nikoh', 'fotiha'],
+    bg: '#fbf5ea', paper: '#fffaf1', ink: '#1d2f6b', accent: '#c9973e', soft: '#efe3cc',
+    head: "'Great Vibes', cursive", body: "'Montserrat', sans-serif", deco: 'geo', fx: 'none' },
+  { id: 'galaxy', name: 'Galaxy — Yulduzlar ostida', premium: true, scene: 'galaxy', for: ['nikoh', 'fotiha'],
+    bg: '#0b0a2c', paper: '#1a1446', ink: '#f1ecff', accent: '#c7b3ff', soft: '#2c2366', dark: true,
+    head: "'Great Vibes', cursive", body: "'Cormorant Garamond', serif", deco: 'stars', fx: 'sparkle' },
   { id: 'oltin', name: 'Oltin klassika', for: ['nikoh', 'fotiha', 'yubiley', 'boshqa'],
     bg: '#fbf6ec', paper: '#fffdf7', ink: '#4a3b28', accent: '#b8893b', soft: '#e9dcc0',
     head: "'Great Vibes', cursive", body: "'Cormorant Garamond', serif", deco: 'flourish', fx: 'sparkle' },
@@ -57,7 +71,7 @@ export const THEMES = [
     bg: '#fff1e8', paper: '#fffaf6', ink: '#6a4234', accent: '#e58b62', soft: '#fbd9c6',
     head: "'Marck Script', cursive", body: "'Cormorant Garamond', serif", deco: 'floral', fx: 'petals' },
 ];
-export const themeById = (id) => THEMES.find((t) => t.id === id) || THEMES[0];
+export const themeById = (id) => THEMES.find((t) => t.id === id) || THEMES.find((t) => t.id === 'oltin');
 
 export const OPENINGS = [
   { id: 'konvert', name: 'Konvert ochiladi' },

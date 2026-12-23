@@ -1,5 +1,6 @@
 // Taklifnoma sahifasini chizish (ko'rish sahifasi va oldindan ko'rish uchun umumiy)
 import { typeById, themeById, MONTHS, WEEKDAYS } from './templates.js';
+import { premiumHero, isPremium } from './premium.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
@@ -78,6 +79,12 @@ function mapUrl(d) {
   return q ? 'https://yandex.uz/maps/?text=' + encodeURIComponent(q) : '';
 }
 
+// Shablon tanlash kartasi uchun premium bosh qismning jonli ko'rinishi
+export function premiumPreviewHtml(d) {
+  const th = themeById(d.theme);
+  return `<div class="inv pm pm-${th.scene} opened${th.dark ? ' dark' : ''}" style="${themeVars(th)}">${premiumHero(d, th, { esc, names, parseDate, MONTHS, typeById, fillText })}</div>`;
+}
+
 // opts: { paid, preview, rsvpEnabled }
 export function inviteHtml(d, opts = {}) {
   const t = typeById(d.type), th = themeById(d.theme);
@@ -93,7 +100,16 @@ export function inviteHtml(d, opts = {}) {
   const map = mapUrl(d), cal = gcalUrl(d, title + ' — ' + t.name);
   const phone = (d.phone || '').replace(/[^\d+]/g, '');
 
-  return `<div class="inv th-${th.id} op-${esc(d.opening || 'konvert')}${th.dark ? ' dark' : ''}${opts.paid ? '' : ' unpaid'}" style="${themeVars(th)}">
+  const pm = isPremium(th);
+  const heroHtml = pm ? premiumHero(d, th, { esc, names, parseDate, MONTHS, typeById, fillText }) : `<section class="hero">
+      ${deco(th, 'top')}
+      <p class="caption">${esc(t.caption)}</p>
+      ${photos[0] ? `<div class="cover"><img src="${photos[0]}" alt=""></div>` : ''}
+      ${namesHtml}
+      ${dateLine}
+      ${deco(th, 'bottom')}
+    </section>`;
+  return `<div class="inv th-${th.id}${pm ? ' pm pm-' + th.scene : ''} op-${esc(d.opening || 'konvert')}${th.dark ? ' dark' : ''}${opts.paid ? '' : ' unpaid'}" style="${themeVars(th)}">
   <div class="fx fx-${th.fx}"></div>
   <div class="opening" role="button" tabindex="0" aria-label="Taklifnomani ochish">
     <div class="env">
@@ -106,14 +122,8 @@ export function inviteHtml(d, opts = {}) {
     <p class="tap">Ochish uchun bosing</p>
   </div>
   <main class="paper">
-    <section class="hero">
-      ${deco(th, 'top')}
-      <p class="caption">${esc(t.caption)}</p>
-      ${photos[0] ? `<div class="cover"><img src="${photos[0]}" alt=""></div>` : ''}
-      ${namesHtml}
-      ${dateLine}
-      ${deco(th, 'bottom')}
-    </section>
+    ${heroHtml}
+    ${pm && photos[0] ? `<section class="cover-s rv"><div class="cover"><img src="${photos[0]}" alt=""></div></section>` : ''}
     <section class="msg rv"><p>${esc(fillText(d)).replace(/\n/g, '<br>')}</p></section>
     ${d.countdown !== false && dt ? `<section class="count rv"><h2>${/nikoh|fotiha|sunnat|beshik/.test(t.id) ? "To'yga" : 'Bayramga'} qadar</h2>${countdownHtml()}</section>` : ''}
     ${dt || d.venue ? `<section class="when rv">
@@ -124,7 +134,7 @@ export function inviteHtml(d, opts = {}) {
       <div class="btns">${map ? `<a class="btn" href="${esc(map)}" target="_blank" rel="noopener">📍 Xaritada ochish</a>` : ''}${cal ? `<a class="btn ghost" href="${esc(cal)}" target="_blank" rel="noopener">🗓 Kalendarga qo'shish</a>` : ''}</div>
     </section>` : ''}
     ${photos.length > 1 ? `<section class="gallery rv"><h2>Lahzalar</h2><div class="gal">${photos.slice(1).map((p, i) => `<img src="${p}" alt="" data-i="${i + 1}">`).join('')}</div></section>` : ''}
-    ${d.rsvp !== false ? `<section class="rsvp rv"><h2>Kelasizmi?</h2>
+    ${d.rsvp !== false ? `<section class="rsvp rv" id="rsvp"><h2>Kelasizmi?</h2>
       <p class="sub">Iltimos, javobingizni bildiring</p>
       <form class="rf">
         <input name="name" maxlength="60" placeholder="Ismingiz" required>
@@ -190,6 +200,10 @@ export function mountInvite(root, d, opts = {}) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: scroller, threshold: 0.15 });
     inv.querySelectorAll('.rv').forEach((e) => io.observe(e));
   } else inv.querySelectorAll('.rv').forEach((e) => e.classList.add('in'));
+
+  // "Ishtirokni tasdiqlash" — javob bo'limiga silliq o'tish
+  const cta = inv.querySelector('[data-cta]');
+  if (cta) cta.addEventListener('click', (e) => { e.preventDefault(); const r = inv.querySelector('#rsvp'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
   // rasmni kattalashtirish
   const lb = inv.querySelector('.lb');

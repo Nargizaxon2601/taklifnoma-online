@@ -2,7 +2,7 @@
 import { db, anonUser, cfg, inviteUrl, newId } from './fb.js';
 import { ref, get, update, onValue } from './vendor/firebase.js';
 import { TYPES, THEMES, MUSIC, OPENINGS, MONTHS, typeById, themeById, sample } from './templates.js';
-import { esc, deco, themeVars, inviteTitle, parseDate } from './render.js';
+import { esc, deco, themeVars, inviteTitle, parseDate, premiumPreviewHtml } from './render.js';
 import * as music from './music.js';
 import { showWelcome } from './welcome.js';
 
@@ -85,13 +85,20 @@ function renderThemes() {
   const type = cur.d.type;
   const s = cur.sample || sample(type);
   const nm = typeById(type).pair ? `${s.a} &amp; ${s.b}` : esc(s.title || s.a);
-  const list = [...THEMES.filter((t) => t.for.includes(type)), ...THEMES.filter((t) => !t.for.includes(type))];
+  const fits = THEMES.filter((t) => t.for.includes(type));
+  const list = [...fits.filter((t) => t.premium), ...fits.filter((t) => !t.premium), ...THEMES.filter((t) => !t.for.includes(type) && !t.premium)];
   $('#themes').innerHTML = list.map((th) => `
-    <button class="tcard${cur.d.theme === th.id && cur.id ? ' sel' : ''}" data-th="${th.id}" style="${themeVars(th)}">
-      <div class="tprev">${deco(th)}<small>${esc(typeById(type).caption)}</small><div class="tn">${nm}</div><div class="td">${esc(fmtDate(s.date))}</div>${deco(th, 'bottom')}</div>
+    <button class="tcard${cur.d.theme === th.id && cur.id ? ' sel' : ''}${th.premium ? ' prem' : ''}" data-th="${th.id}" style="${themeVars(th)}">
+      ${th.premium
+        ? `<div class="tprev pmv"><div class="pmv-in">${premiumPreviewHtml({ ...s, type, theme: th.id })}</div><span class="badge">✦ PREMIUM</span></div>`
+        : `<div class="tprev">${deco(th)}<small>${esc(typeById(type).caption)}</small><div class="tn">${nm}</div><div class="td">${esc(fmtDate(s.date))}</div>${deco(th, 'bottom')}</div>`}
       <span class="tname">${esc(th.name)}</span>
     </button>`).join('');
+  fitPreviews();
 }
+// Premium ko'rinishni karta kengligiga moslash
+const pvObs = 'ResizeObserver' in window ? new ResizeObserver((es) => es.forEach((e) => e.target.style.setProperty('--s', (e.contentRect.width / 390).toFixed(4)))) : null;
+function fitPreviews() { if (pvObs) document.querySelectorAll('.pmv').forEach((el) => pvObs.observe(el)); }
 $('#themes').addEventListener('click', (e) => {
   const b = e.target.closest('.tcard'); if (!b) return;
   cur.d.theme = b.dataset.th;
