@@ -4,6 +4,7 @@ import { ref, get, update, onValue } from './vendor/firebase.js';
 import { TYPES, THEMES, MUSIC, OPENINGS, MONTHS, typeById, themeById, sample } from './templates.js';
 import { esc, deco, themeVars, inviteTitle, parseDate } from './render.js';
 import * as music from './music.js';
+import { showWelcome } from './welcome.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const tg = () => (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData ? window.Telegram.WebApp : null);
@@ -301,6 +302,11 @@ async function boot() {
     try { w.ready(); w.expand(); w.BackButton && w.BackButton.onClick(back); } catch {}
     document.documentElement.classList.add('in-tg');
   }
+  // birinchi kirishda kutib olish ekrani
+  showWelcome({
+    force: new URLSearchParams(location.search).has('welcome'),
+    onStart: () => { cur = { id: null, d: null }; show('type'); },
+  });
   try { uid = (await anonUser()).uid; }
   catch (e) { $('#my').innerHTML = '<p class="muted">Ulanib bo\'lmadi. Internetni tekshirib, sahifani yangilang.</p>'; return; }
   loadMine();

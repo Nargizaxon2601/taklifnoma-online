@@ -91,3 +91,88 @@ textarea { resize: vertical; }
 .order code { background: var(--bg); padding: 2px 6px; border-radius: 6px; font-size: 14px; }
 .btn.green { background: #2e8b4e; } .btn.red { background: #c0392b; }
 .login { max-width: 360px; margin: 40px auto; display: flex; flex-direction: column; gap: 10px; background: var(--card); padding: 20px; border-radius: 18px; border: 1px solid var(--bd); }
+
+/* ===== Kutib olish ekrani (welcome) ===== */
+body.w-lock { overflow: hidden; }
+.welcome { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; color: #3a2d22;
+  background: radial-gradient(120% 80% at 50% 0, #fff7ea 0, #fbe9ea 55%, #f3e3d0 100%); opacity: 0; transition: opacity .45s; }
+.welcome.show { opacity: 1; }
+.w-skip { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; z-index: 2; border: 0; background: rgba(255,255,255,.6);
+  padding: 7px 12px; border-radius: 99px; font-size: 13px; color: #8a7663; cursor: pointer; }
+.w-track { position: relative; flex: 1; overflow: hidden; }
+.w-slide { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 40px 28px 0; opacity: 0; transform: translateX(40px); transition: opacity .5s, transform .5s; pointer-events: none; }
+.w-slide.left { transform: translateX(-40px); }
+.w-slide.on { opacity: 1; transform: none; pointer-events: auto; }
+.w-art { width: min(86vw, 340px); }
+.wart { width: 100%; height: auto; display: block; overflow: visible; }
+.w-slide h2 { font-family: 'Playfair Display', serif; font-size: 25px; line-height: 1.2; margin: 18px 0 10px; }
+.w-slide p { margin: 0; max-width: 340px; font-size: 15px; line-height: 1.55; color: #6b5a4a; }
+.w-slide.on h2 { animation: wUp .6s .15s both; } .w-slide.on p { animation: wUp .6s .3s both; }
+.w-foot { padding: 14px 20px max(20px, env(safe-area-inset-bottom)); }
+.w-dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.w-dots i { width: 8px; height: 8px; border-radius: 99px; background: #e3cfb2; transition: all .3s; cursor: pointer; }
+.w-dots i.on { width: 26px; background: var(--ac); }
+.w-next { max-width: 420px; margin: 0 auto; display: flex; box-shadow: 0 8px 20px rgba(184,137,59,.35); }
+@keyframes wUp { from { opacity: 0; transform: translateY(14px); } }
+.wart * { transform-box: fill-box; }
+
+/* 1 — konvert */
+.w-slide.on .w-glow { animation: wGlow 3s ease-in-out infinite; transform-origin: center; }
+.w-flap-closed { transform-origin: 50% 0; }
+.w-slide.on .w-flap-closed { animation: wShut .4s .4s both; }
+.w-flap-open { transform-origin: 50% 100%; transform: scaleY(0); }
+.w-slide.on .w-flap-open { animation: wOpen .4s .8s both; }
+.w-slide.on .w-seal { animation: wFade .3s .3s both; }
+.w-letter { transform: translateY(45px); }
+.w-slide.on .w-letter { animation: wLetter 1s 1s both; }
+.w-h, .w-s { opacity: 0; transform-origin: center; }
+.w-slide.on .w-h { animation: wHeart 3.2s ease-in infinite; }
+.w-slide.on .w-h2 { animation-delay: .8s; } .w-slide.on .w-h3 { animation-delay: 1.6s; } .w-slide.on .w-h4 { animation-delay: 2.4s; }
+.w-slide.on .w-s { animation: wTw 2s ease-in-out infinite; }
+.w-slide.on .w-s2 { animation-delay: .7s; } .w-slide.on .w-s3 { animation-delay: 1.3s; }
+@keyframes wGlow { 50% { transform: scale(1.08); opacity: .7; } }
+@keyframes wShut { to { transform: scaleY(0); } }
+@keyframes wOpen { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes wFade { to { opacity: 0; } }
+@keyframes wLetter { from { transform: translateY(45px); } to { transform: translateY(-12px); } }
+@keyframes wHeart { 0% { opacity: 0; transform: translateY(20px) scale(.6); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-60px) scale(1.1) rotate(12deg); } }
+@keyframes wTw { 0%,100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+
+/* 2 — telefon */
+.p-orn, .p-name, .p-l, .p-date, .p-btn, .p-chip, .p-tap { opacity: 0; transform-origin: center; }
+.w-slide.on .p-orn { animation: wPop .5s .3s both; }
+.w-slide.on .p-name { animation: wPop .6s .6s both; }
+.w-slide.on .p-l1 { animation: wGrow .5s .9s both; transform-origin: left; }
+.w-slide.on .p-l2 { animation: wGrow .5s 1.05s both; transform-origin: left; }
+.w-slide.on .p-date { animation: wPop .5s 1.3s both; }
+.w-slide.on .p-btn { animation: wPop .5s 1.6s both, wPulse 1.6s 2.4s ease-in-out infinite; }
+.w-slide.on .p-tap { animation: wTap 1.6s 2.4s ease-out infinite; }
+.w-slide.on .p-c1 { animation: wInL .6s .5s both, wBob 3s 1.1s ease-in-out infinite; }
+.w-slide.on .p-c2 { animation: wInR .6s .8s both, wBob 3s 1.4s ease-in-out infinite; }
+.w-slide.on .p-c3 { animation: wInL .6s 1.1s both, wBob 3s 1.7s ease-in-out infinite; }
+.w-slide.on .p-c4 { animation: wInR .6s 1.4s both, wBob 3s 2s ease-in-out infinite; }
+@keyframes wPop { from { opacity: 0; transform: scale(.5); } 70% { opacity: 1; transform: scale(1.08); } to { opacity: 1; transform: scale(1); } }
+@keyframes wGrow { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+@keyframes wPulse { 50% { transform: scale(1.06); } }
+@keyframes wTap { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(3); } }
+@keyframes wInL { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+@keyframes wInR { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+@keyframes wBob { 0%,100% { opacity: 1; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-5px); } }
+
+/* 3 — kabutarlar */
+.w-slide.on .d-card { animation: wPop .6s .2s both, wBob 3.5s 1s ease-in-out infinite; transform-origin: center; }
+.d-dove { opacity: 0; }
+.d-1 { transform: translate(-60px, 40px); } .d-2 { transform: translate(-60px, 80px) scale(.7); }
+.w-slide.on .d-1 { animation: wFly1 5s linear infinite; }
+.w-slide.on .d-2 { animation: wFly2 5s 1.4s linear infinite; }
+.d-wing { transform-origin: 30% 100%; }
+.w-slide.on .d-wing { animation: wFlapW .35s ease-in-out infinite alternate; }
+.w-slide.on .d-stamp1 { animation: wFade .4s 2s both; }
+.d-stamp2 { opacity: 0; transform-origin: center; }
+.w-slide.on .d-stamp2 { animation: wStamp .5s 2.3s both; }
+@keyframes wFly1 { 0% { opacity: 0; transform: translate(-60px, 60px); } 10% { opacity: 1; } 50% { transform: translate(140px, 10px); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(330px, 30px); } }
+@keyframes wFly2 { 0% { opacity: 0; transform: translate(-60px, 90px) scale(.7); } 10% { opacity: 1; } 50% { transform: translate(150px, 45px) scale(.7); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(330px, 60px) scale(.7); } }
+@keyframes wFlapW { from { transform: scaleY(1); } to { transform: scaleY(-.5); } }
+@keyframes wStamp { from { opacity: 0; transform: scale(2) rotate(-12deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .welcome *, .welcome { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }
