@@ -109,7 +109,7 @@ export function inviteHtml(d, opts = {}) {
       ${dateLine}
       ${deco(th, 'bottom')}
     </section>`;
-  return `<div class="inv th-${th.id}${pm ? ' pm pm-' + th.scene : ''} op-${esc(d.opening || 'konvert')}${th.dark ? ' dark' : ''}${opts.paid ? '' : ' unpaid'}" style="${themeVars(th)}">
+  return `<div class="inv th-${th.id}${pm ? ' pm pm-' + th.scene + (th.dark ? ' pm-dk' : '') : ''} op-${esc(d.opening || 'konvert')}${th.dark ? ' dark' : ''}${opts.paid ? '' : ' unpaid'}" style="${themeVars(th)}">
   <div class="fx fx-${th.fx}"></div>
   <div class="opening" role="button" tabindex="0" aria-label="Taklifnomani ochish">
     <div class="env">

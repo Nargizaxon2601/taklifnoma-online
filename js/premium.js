@@ -1,18 +1,15 @@
 // Premium shablonlar: har birining o'z sahnasi (SVG + CSS animatsiya).
 // Bosh qism (hero) namunaga o'xshatib chiziladi, qolgan bo'limlar premium.css'da shu uslubda davom etadi.
 
-// ---------- yordamchilar ----------
-function rnd(seed) { // takrorlanadigan tasodifiy sonlar
-  let a = seed >>> 0;
-  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-}
-const f1 = (n) => n.toFixed(1);
+import { rnd, f1, blossom, bud, leaf, lantern, candle } from './svgkit.js';
+import { SCENES2 } from './scenes2.js';
 
 export const ICON = {
   cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h1M11.5 14h1M15.5 14h1M7.5 17.5h1M11.5 17.5h1"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
   calok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
   heart: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5s-7.5-4.6-7.5-10.3A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.8c0 5.7-7.5 10.3-7.5 10.3z"/></svg>',
 };
 
@@ -22,20 +19,13 @@ const LOTUS = `<svg class="dv" viewBox="0 0 300 24" aria-hidden="true"><g fill="
   <g fill="currentColor"><path d="M150 2c-4 5-4 10 0 16 4-6 4-11 0-16z"/><path d="M150 18c-6-1-11-5-13-11 6 0 11 4 13 11z" opacity=".85"/><path d="M150 18c6-1 11-5 13-11-6 0-11 4-13 11z" opacity=".85"/>
   <path d="M150 18c-9 2-15 0-19-4 7-2 13-1 19 4zM150 18c9 2 15 0 19-4-7-2-13-1-19 4z" opacity=".6"/></g></svg>`;
 
-// Oq gul (olcha/yasmin) — 5 bargli
-function blossom(x, y, r, rot = 0, cls = '') {
-  const pet = `M0 0C${f1(-r * .62)} ${f1(-r * .25)} ${f1(-r * .58)} ${f1(-r * .98)} ${f1(-r * .1)} ${f1(-r)}Q0 ${f1(-r * .9)} ${f1(r * .1)} ${f1(-r)}C${f1(r * .58)} ${f1(-r * .98)} ${f1(r * .62)} ${f1(-r * .25)} 0 0Z`;
-  let s = `<g class="bl ${cls}" transform="translate(${x} ${y}) rotate(${rot})">`;
-  for (let i = 0; i < 5; i++) s += `<path d="${pet}" transform="rotate(${i * 72})" fill="url(#pmPetal)" stroke="#e6d8c2" stroke-width=".5"/>`;
-  for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2, l = r * .38; s += `<path d="M0 0L${f1(Math.cos(a) * l)} ${f1(Math.sin(a) * l)}" stroke="#c9a04e" stroke-width=".7"/><circle cx="${f1(Math.cos(a) * l)}" cy="${f1(Math.sin(a) * l)}" r="${f1(r * .05 + .4)}" fill="#d9a93f"/>`; }
-  return s + `<circle r="${f1(r * .14)}" fill="#e9cf8a"/></g>`;
-}
-const bud = (x, y, r, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})"><ellipse rx="${r * .55}" ry="${r}" fill="url(#pmPetal)" stroke="#e1d2b8" stroke-width=".5"/><path d="M0 ${r}c-3-2-4-5-3-8M0 ${r}c3-2 4-5 3-8" stroke="#8b8a55" stroke-width="1.2" fill="none"/></g>`;
-const leaf = (x, y, l, rot, c = '#8d8b58') => `<path transform="translate(${x} ${y}) rotate(${rot})" d="M0 0C${l * .3} ${-l * .25} ${l * .75} ${-l * .2} ${l} 0C${l * .75} ${l * .2} ${l * .3} ${l * .25} 0 0Z" fill="${c}"/>`;
-
 const DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <radialGradient id="pmPetal" cx=".5" cy=".85" r=".9"><stop offset="0" stop-color="#f3e3c4"/><stop offset=".45" stop-color="#fffdf8"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
   <linearGradient id="pmGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1c1"/><stop offset=".35" stop-color="#d9a945"/><stop offset=".6" stop-color="#9c6b1e"/><stop offset="1" stop-color="#f3d27a"/></linearGradient>
+  <radialGradient id="pmLamp"><stop offset="0" stop-color="#fff2c4"/><stop offset=".5" stop-color="#ffc85a"/><stop offset="1" stop-color="#d98a1f"/></radialGradient>
+  <radialGradient id="pmLampGlow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="pmWax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9dcc4"/><stop offset=".45" stop-color="#fffaf0"/><stop offset="1" stop-color="#d6c6a8"/></linearGradient>
+  <radialGradient id="pmFlame" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#ffe08a"/><stop offset=".8" stop-color="#ff9a2e"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
 </defs></svg>`;
 
 // ======================================================================
@@ -140,13 +130,7 @@ function koshinTop() {
     <path d="M70 330V170C70 128 118 110 148 80Q168 56 180 34Q192 56 212 80C242 110 290 128 290 170V330" fill="none" stroke="#e8c46c" stroke-width="1" opacity=".8"/>
     <rect y="280" width="360" height="50" fill="url(#ksFade)"/>
     <g transform="translate(26 30)">${blossom(0, 0, 16, 10)}${blossom(26, 14, 12, -20)}${blossom(4, 30, 11, 40)}${leaf(14, -6, 18, -40, '#5b8a4e')}${leaf(34, 30, 16, 50, '#5b8a4e')}${bud(44, 2, 4, 50)}</g>
-    ${[[34, 0], [326, 1]].map(([x, k]) => `<g transform="translate(${x} 236)"><g class="lamp l${k}">
-      <path d="M0 -40V0" stroke="#7a5418" stroke-width="1.2"/>
-      <circle cy="26" r="34" fill="url(#ksLampGlow)" class="lglow"/>
-      <path d="M-8 0h16l4 8h-24z" fill="url(#pmGold)"/>
-      <path d="M-11 8h22l-3 30h-16z" fill="url(#ksLamp)" stroke="#9c6b1e" stroke-width="1.2" class="lbody"/>
-      <path d="M-4 8v30M4 8v30" stroke="#9c6b1e" stroke-width=".8"/>
-      <path d="M-9 38h18l-4 7h-10z" fill="url(#pmGold)"/><path d="M0 45v6" stroke="#9c6b1e" stroke-width="1.4"/></g></g>`).join('')}
+    ${lantern(34, 236, 0)}${lantern(326, 236, 1)}
   </svg>`;
 }
 function koshinVines() {
@@ -259,7 +243,8 @@ function galaxyCouple() {
 const SCENES = {
   ipak: { back: ipakBack, front: ipakFront, arch: true },
   koshin: { top: koshinTop, side: koshinVines, front: koshinFront, bigTitle: true },
-  galaxy: { back: galaxyBack, mid: galaxyCouple, inline: true },
+  galaxy: { back: galaxyBack, mid: galaxyCouple, inline: true, capMix: true },
+  ...SCENES2,
 };
 
 // Bosh qism
@@ -281,13 +266,13 @@ export function premiumHero(d, th, h) {
   const venue = d.venue ? `${esc(d.venue)}${addrShort ? `<small>${esc(addrShort)}</small>` : ''}` : esc(addrShort || '—');
   const caption = S.bigTitle
     ? `<p class="cap-sm">${capTop || '&nbsp;'}</p><p class="cap-big">${esc(capMain)}</p>`
-    : `<p class="caption">${capTop ? capTop + '<br>' : ''}${esc(capMain)}</p>`;
-  const cta = d.rsvp !== false ? `<a class="cta" href="#rsvp" data-cta>${S.inline ? ICON.heart : ICON.calok}<span>Ishtirokni tasdiqlash</span></a>` : '';
+    : `<p class="caption${S.capMix ? ' capmix' : ''}">${capTop ? capTop + '<br>' : ''}${esc(capMain)}</p>`;
+  const cta = d.rsvp !== false ? `<a class="cta" href="#rsvp" data-cta>${ICON[S.ctaIcon || (S.inline ? 'heart' : 'calok')]}<span>Ishtirokni tasdiqlash</span></a>` : '';
 
   return `${DEFS}<section class="hero pmh">
-    ${S.back ? `<div class="sc back">${S.back()}</div>` : ''}
-    ${S.top ? `<div class="sc top">${S.top()}</div>` : ''}
-    ${S.side ? `<div class="sc side">${S.side()}</div>` : ''}
+    ${S.back ? `<div class="sc back">${S.back(d, h)}</div>` : ''}
+    ${S.top ? `<div class="sc top">${S.top(d, h)}</div>` : ''}
+    ${S.side ? `<div class="sc side">${S.side(d, h)}</div>` : ''}
     <div class="frame${S.arch ? ' arch' : ''}">
       ${S.arch ? `<svg class="arch-top" viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 92V64C1.5 50 30 46 70 44C100 42 124 30 134 15Q143 5 150 1.5Q157 5 166 15C176 30 200 42 230 44C270 46 298.5 50 298.5 64V92" fill="var(--paper)" stroke="url(#pmGold)" stroke-width="2.2" vector-effect="non-scaling-stroke"/><path d="M7 92V66C7 55 34 52 72 50C104 48 128 36 138 21Q145 12 150 9Q155 12 162 21C172 36 196 48 228 50C266 52 293 55 293 66V92" fill="none" stroke="#e3c27a" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".7"/></svg>` : ''}
       <div class="fbody">
@@ -296,7 +281,7 @@ export function premiumHero(d, th, h) {
         ${S.bigTitle && t.lead ? `<p class="greet">Hurmatli mehmon!</p><p class="lead">${esc(t.leadLong || t.lead)}</p>` : ''}
         ${nm}
         ${S.bigTitle ? '' : `<p class="lead">${lead}</p>`}
-        ${S.mid ? `<div class="mid">${S.mid()}</div>` : ''}
+        ${S.mid ? `<div class="mid">${S.mid(d, h)}</div>` : ''}
         <div class="info3">
           <div class="ic">${ICON.cal}<b>${date}</b></div>
           <div class="ic">${ICON.clock}<b>${time}</b></div>
@@ -307,7 +292,7 @@ export function premiumHero(d, th, h) {
         ${cta}
       </div>
     </div>
-    ${S.front ? `<div class="sc front">${S.front()}</div>` : ''}
+    ${S.front ? `<div class="sc front">${S.front(d, h)}</div>` : ''}
   </section>`;
 }
 
