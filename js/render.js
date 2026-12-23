@@ -181,15 +181,17 @@ export function mountInvite(root, d, opts = {}) {
 
   // sanoq
   const dt = parseDate(d.date);
-  const cells = {};
-  inv.querySelectorAll('[data-cd]').forEach((e) => { cells[e.dataset.cd] = e; });
+  // bir nechta sanoq bo'lishi mumkin (masalan, premium bosh qismida ham)
+  const cells = { d: [], h: [], m: [], s: [] };
+  inv.querySelectorAll('[data-cd]').forEach((e) => { (cells[e.dataset.cd] || []).push(e); });
   let cdTimer = null;
-  if (dt && cells.d) {
+  if (dt && cells.d.length) {
+    const set = (k, v) => cells[k].forEach((e) => { e.textContent = v; });
     const tick = () => {
       let s = Math.max(0, Math.floor((dt - Date.now()) / 1000));
-      cells.d.textContent = Math.floor(s / 86400); s %= 86400;
-      cells.h.textContent = pad(Math.floor(s / 3600)); s %= 3600;
-      cells.m.textContent = pad(Math.floor(s / 60)); cells.s.textContent = pad(s % 60);
+      set('d', Math.floor(s / 86400)); s %= 86400;
+      set('h', pad(Math.floor(s / 3600))); s %= 3600;
+      set('m', pad(Math.floor(s / 60))); set('s', pad(s % 60));
     };
     tick(); cdTimer = setInterval(tick, 1000);
   }

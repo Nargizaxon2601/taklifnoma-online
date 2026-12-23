@@ -3,26 +3,26 @@
 import { rnd, f1, blossom, bud, leaf, lantern, candle } from './svgkit.js';
 
 // ---------- umumiy bo'laklar ----------
-function sakura(x, y, r, rot = 0) {
+export function sakura(x, y, r, rot = 0) {
   const pet = `M0 0C${f1(-r * .6)} ${f1(-r * .3)} ${f1(-r * .5)} ${f1(-r * .95)} ${f1(-r * .14)} ${f1(-r)}L0 ${f1(-r * .84)}L${f1(r * .14)} ${f1(-r)}C${f1(r * .5)} ${f1(-r * .95)} ${f1(r * .6)} ${f1(-r * .3)} 0 0Z`;
   let s = `<g transform="translate(${x} ${y}) rotate(${rot})">`;
   for (let i = 0; i < 5; i++) s += `<path d="${pet}" transform="rotate(${i * 72})" fill="url(#skP)" stroke="#e08aa6" stroke-width=".4"/>`;
   for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2, l = r * .34; s += `<circle cx="${f1(Math.cos(a) * l)}" cy="${f1(Math.sin(a) * l)}" r="${f1(r * .06 + .3)}" fill="#c9405e"/>`; }
   return s + `<circle r="${f1(r * .14)}" fill="#f7c9d6"/></g>`;
 }
-const SK_DEFS = `<radialGradient id="skP" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#e86f94"/><stop offset=".45" stop-color="#f7b8cb"/><stop offset="1" stop-color="#fff0f5"/></radialGradient>`;
+export const SK_DEFS = `<radialGradient id="skP" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#e86f94"/><stop offset=".45" stop-color="#f7b8cb"/><stop offset="1" stop-color="#fff0f5"/></radialGradient>`;
 
-function butterfly(x, y, s, c1, c2, i) {
+export function butterfly(x, y, s, c1, c2, i) {
   return `<g transform="translate(${x} ${y}) scale(${s})"><g class="bfly b${i}"><g class="wing wl"><path d="M0 0C-14 -22 -30 -16 -26 -2C-24 6 -10 6 0 0Z" fill="${c1}" opacity=".85"/><path d="M0 2C-10 8 -18 18 -10 22C-4 24 0 12 0 2Z" fill="${c2}" opacity=".8"/></g>
     <g class="wing wr"><path d="M0 0C14 -22 30 -16 26 -2C24 6 10 6 0 0Z" fill="${c1}" opacity=".85"/><path d="M0 2C10 8 18 18 10 22C4 24 0 12 0 2Z" fill="${c2}" opacity=".8"/></g>
     <path d="M0 -6V14" stroke="#3a2a4a" stroke-width="1.6" stroke-linecap="round"/></g></g>`;
 }
-function ringPair(cx, cy, s = 1, glow = false) {
+export function ringPair(cx, cy, s = 1, glow = false) {
   const ring = (x, y, rx, ry, rot) => `<g transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#7a5418" stroke-width="8"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="url(#pmGold)" stroke-width="6"/>
     <ellipse cx="${x}" cy="${y - 1.4}" rx="${rx - 1}" ry="${ry - 1}" fill="none" stroke="#fff7dc" stroke-width="1.2" opacity=".75"/><ellipse class="shine" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="12 240" stroke-linecap="round"/></g>`;
   return `<g transform="translate(${cx} ${cy}) scale(${s})">${glow ? '<circle r="60" fill="url(#pmLampGlow)" class="cglow"/>' : ''}${ring(-14, 0, 26, 11, -10)}${ring(16, 6, 23, 9.5, 8)}</g>`;
 }
-function madrasa(id) {
+export function madrasa(id) {
   const dome = (cx, cy, w, h) => `<rect x="${cx - w * .42}" y="${cy}" width="${w * .84}" height="${h * .32}" fill="#b8875a"/><rect x="${cx - w * .42}" y="${cy + 2}" width="${w * .84}" height="${h * .1}" fill="#2f86b8"/>
     <path d="M${cx - w / 2} ${cy}C${cx - w / 2} ${cy - h * .7} ${cx - w * .12} ${cy - h * .78} ${cx} ${cy - h}C${cx + w * .12} ${cy - h * .78} ${cx + w / 2} ${cy - h * .7} ${cx + w / 2} ${cy}Z" fill="url(#${id}D)"/>
     <path d="M${cx} ${cy - h}v-5" stroke="#d9b45a" stroke-width="1.2"/>`;

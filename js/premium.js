@@ -4,6 +4,7 @@
 import { rnd, f1, blossom, bud, leaf, lantern, candle } from './svgkit.js';
 import { SCENES2 } from './scenes2.js';
 import { SCENES3 } from './scenes3.js';
+import { SCENES4 } from './scenes4.js';
 
 export const ICON = {
   cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h1M11.5 14h1M15.5 14h1M7.5 17.5h1M11.5 17.5h1"/></svg>',
@@ -247,6 +248,7 @@ const SCENES = {
   galaxy: { back: galaxyBack, mid: galaxyCouple, inline: true, capMix: true },
   ...SCENES2,
   ...SCENES3,
+  ...SCENES4,
 };
 
 // Bosh qism
@@ -279,6 +281,7 @@ export function premiumHero(d, th, h) {
       ${S.frameTop ? S.frameTop(d, h) : ''}
       ${S.arch ? `<svg class="arch-top" viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true"><path d="M1.5 92V64C1.5 50 30 46 70 44C100 42 124 30 134 15Q143 5 150 1.5Q157 5 166 15C176 30 200 42 230 44C270 46 298.5 50 298.5 64V92" fill="var(--paper)" stroke="url(#pmGold)" stroke-width="2.2" vector-effect="non-scaling-stroke"/><path d="M7 92V66C7 55 34 52 72 50C104 48 128 36 138 21Q145 12 150 9Q155 12 162 21C172 36 196 48 228 50C266 52 293 55 293 66V92" fill="none" stroke="#e3c27a" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".7"/></svg>` : ''}
       <div class="fbody">
+        ${S.pre ? S.pre(d, h) : ''}
         ${S.mono ? `<div class="mono">${esc(n.map((x) => (x || '?').trim().charAt(0).toUpperCase()).join('&'))}</div>` : ''}
         ${caption}
         ${LOTUS}
