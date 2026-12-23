@@ -2,13 +2,13 @@
 import { rnd, f1, blossom, bud, leaf, lantern, candle } from './svgkit.js';
 
 // ---------- umumiy bo'laklar ----------
-function rose(x, y, r, rot = 0) {
+export function rose(x, y, r, rot = 0) {
   let s = `<g transform="translate(${x} ${y}) rotate(${rot})">`;
   for (let i = 0; i < 6; i++) s += `<ellipse cx="0" cy="${f1(-r * .42)}" rx="${f1(r * .56)}" ry="${f1(r * .5)}" transform="rotate(${i * 60})" fill="url(#rsP1)" stroke="#a8405c" stroke-width=".4"/>`;
   for (let i = 0; i < 5; i++) s += `<ellipse cx="0" cy="${f1(-r * .24)}" rx="${f1(r * .4)}" ry="${f1(r * .34)}" transform="rotate(${i * 72 + 30})" fill="url(#rsP2)" stroke="#b94a68" stroke-width=".4"/>`;
   return s + `<circle r="${f1(r * .3)}" fill="#f6a3b6"/><path d="M0 0c${f1(r * .15)} ${f1(-r * .15)} ${f1(r * .25)} ${f1(r * .05)} 0 ${f1(r * .2)}c${f1(-r * .3)} 0 ${f1(-r * .3)} ${f1(-r * .4)} 0 ${f1(-r * .4)}c${f1(r * .35)} 0 ${f1(r * .42)} ${f1(r * .45)} 0 ${f1(r * .52)}" stroke="#b03e5c" stroke-width=".9" fill="none"/></g>`;
 }
-const ROSE_DEFS = `<radialGradient id="rsP1" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#ffd6e0"/><stop offset=".55" stop-color="#eb8ea5"/><stop offset="1" stop-color="#b9476a"/></radialGradient>
+export const ROSE_DEFS = `<radialGradient id="rsP1" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#ffd6e0"/><stop offset=".55" stop-color="#eb8ea5"/><stop offset="1" stop-color="#b9476a"/></radialGradient>
   <radialGradient id="rsP2" cx=".5" cy=".9" r="1"><stop offset="0" stop-color="#ffe3ea"/><stop offset=".6" stop-color="#f3a6b9"/><stop offset="1" stop-color="#cf6283"/></radialGradient>`;
 
 function teapot(x, y, s = 1) {

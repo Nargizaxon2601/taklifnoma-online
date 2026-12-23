@@ -5,6 +5,7 @@ import { rnd, f1, blossom, bud, leaf, lantern, candle } from './svgkit.js';
 import { SCENES2 } from './scenes2.js';
 import { SCENES3 } from './scenes3.js';
 import { SCENES4 } from './scenes4.js';
+import { SCENES5 } from './scenes5.js';
 
 export const ICON = {
   cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h1M11.5 14h1M15.5 14h1M7.5 17.5h1M11.5 17.5h1"/></svg>',
@@ -249,6 +250,7 @@ const SCENES = {
   ...SCENES2,
   ...SCENES3,
   ...SCENES4,
+  ...SCENES5,
 };
 
 // Bosh qism
@@ -268,7 +270,8 @@ export function premiumHero(d, th, h) {
   const time = dt ? `Soat<br>${pad(dt.getHours())}:${pad(dt.getMinutes())}` : '—';
   const addrShort = (d.address || '').split(',')[0];
   const venue = d.venue ? `${esc(d.venue)}${addrShort ? `<small>${esc(addrShort)}</small>` : ''}` : esc(addrShort || '—');
-  const caption = S.bigTitle
+  const isBd = t.id === 'tugilgan';
+  const caption = isBd ? `<p class="caption bdcap"><span class="bd1">Tug'ilgan kun</span><span class="bd2">taklifnomasi</span></p>` : S.bigTitle
     ? `<p class="cap-sm">${capTop || '&nbsp;'}</p><p class="cap-big">${esc(capMain)}</p>`
     : `<p class="caption${S.capMix ? ' capmix' : ''}">${capTop ? capTop + '<br>' : ''}${esc(capMain)}</p>`;
   const cta = d.rsvp !== false ? `<a class="cta" href="#rsvp" data-cta>${ICON[S.ctaIcon || (S.inline ? 'heart' : 'calok')]}<span>Ishtirokni tasdiqlash</span></a>` : '';
@@ -287,7 +290,8 @@ export function premiumHero(d, th, h) {
         ${LOTUS}
         ${S.bigTitle && t.lead ? `<p class="greet">Hurmatli mehmon!</p><p class="lead">${esc(t.leadLong || t.lead)}</p>` : ''}
         ${nm}
-        ${S.bigTitle ? '' : `<p class="lead">${lead}</p>`}
+        ${isBd && d.age ? `<div class="bdage"><b>${esc(d.age)}</b> yosh</div>` : ''}
+        ${S.bigTitle ? '' : `<p class="lead${isBd ? ' bdlead' : ''}">${lead}</p>`}
         ${S.mid ? `<div class="mid">${S.mid(d, h)}</div>` : ''}
         <div class="info3">
           <div class="ic">${ICON.cal}<b>${date}</b></div>

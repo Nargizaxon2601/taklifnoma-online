@@ -112,7 +112,7 @@ function neonBack() {
 // ======================================================================
 // 5) TABIAT BAG'RIDA — eco
 // ======================================================================
-function ecoBack() {
+export function ecoBack() {
   let bulbs = '';
   const r = rnd(14);
   for (const [y0, sag] of [[30, 40], [60, 34]]) for (let i = 0; i <= 12; i++) { const t = i / 12, x = t * 360, y = y0 + Math.sin(t * Math.PI) * sag; bulbs += `<circle class="bulb" cx="${f1(x)}" cy="${f1(y + 4)}" r="3.2" fill="#ffe6a8" style="animation-delay:${f1(r() * 2)}s"/><circle cx="${f1(x)}" cy="${f1(y + 4)}" r="9" fill="url(#pmLampGlow)"/>`; }
@@ -123,7 +123,7 @@ function ecoBack() {
     <path d="M0 30Q180 110 360 30M0 60Q180 128 360 60" stroke="#3a2a1a" stroke-width="1" fill="none"/>${bulbs}
   </svg>`;
 }
-function ecoMid() {
+export function ecoMid() {
   let ch = '', cnd = '';
   for (let i = 0; i < 5; i++) { const t = i / 4, y = 70 + t * 90, sp = 36 + t * 70; ch += `<path d="M${f1(180 - sp - 18)} ${f1(y)}v-${f1(14 + t * 10)}h${f1(8 + t * 4)}v${f1(14 + t * 10)}" stroke="#d9c6a0" stroke-width="${f1(1 + t)}" fill="none"/><path d="M${f1(180 + sp + 10)} ${f1(y)}v-${f1(14 + t * 10)}h${f1(8 + t * 4)}v${f1(14 + t * 10)}" stroke="#d9c6a0" stroke-width="${f1(1 + t)}" fill="none"/>`;
     cnd += candle(f1(180 - sp * .5), f1(y - 2), f1(8 + t * 8), f1(2 + t * 2), i) + candle(f1(180 + sp * .5), f1(y - 2), f1(8 + t * 8), f1(2 + t * 2), i + 5) + `<circle cx="${f1(180 - sp * .25)}" cy="${f1(y - 4)}" r="${f1(2 + t * 3)}" fill="#fff"/><circle cx="${f1(180 + sp * .25)}" cy="${f1(y - 4)}" r="${f1(2 + t * 3)}" fill="#fff"/>`; }
