@@ -1,7 +1,7 @@
 // Admin paneli: to'lovlarni tasdiqlash
 import { db, auth, inviteUrl } from './fb.js';
 import { ref, get, update, onValue, query, orderByChild, limitToLast, signInWithEmailAndPassword, signOut, onAuthStateChanged } from './vendor/firebase.js';
-import { typeById, MONTHS } from './templates.js';
+import { typeById, themeById, MONTHS } from './templates.js';
 import { esc, parseDate } from './render.js';
 
 const $ = (s) => document.querySelector(s);
@@ -45,7 +45,8 @@ function render() {
   list.sort((a, b) => (b.payReq || b.created || 0) - (a.payReq || a.created || 0));
   $('#orders').innerHTML = list.length ? list.map((m) => `
     <div class="order">
-      <div class="o1"><div><b>${typeById(m.type).icon} ${esc(m.title || '—')}</b><div class="muted">${esc(typeById(m.type).name)} · ${esc(fmtDate(m.date))}</div></div>
+      <div class="o1"><div><b>${typeById(m.type).icon} ${esc(m.title || '—')}</b><div class="muted">${esc(typeById(m.type).name)} · ${esc(fmtDate(m.date))}</div>
+          <div class="muted">${m.theme ? `${themeById(m.theme).premium ? '✦ Premium' : 'Oddiy'}: ${esc(themeById(m.theme).name)} · <b>${esc((themeById(m.theme).premium ? window.TAKLIF_CONFIG.pricePremium : window.TAKLIF_CONFIG.price) || '')}</b>` : ''}</div></div>
         <span class="pill ${m.status === 'paid' ? 'ok' : m.payReq ? 'wait' : ''}">${m.status === 'paid' ? 'Faol' : m.payReq ? 'Kutilmoqda' : 'Namuna'}</span></div>
       <div class="muted">Kod: <code>${m.id}</code> · yaratildi ${fmt(m.created)}${m.payReq ? ` · "to'ladim" ${fmt(m.payReq)}` : ''}${m.paidAt ? ` · tasdiqlandi ${fmt(m.paidAt)}` : ''}</div>
       <div class="o2">

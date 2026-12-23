@@ -92,7 +92,7 @@ function renderThemes() {
       ${th.premium
         ? `<div class="tprev pmv"><div class="pmv-in">${premiumPreviewHtml({ ...s, type, theme: th.id })}</div><span class="badge">✦ PREMIUM</span></div>`
         : `<div class="tprev">${deco(th)}<small>${esc(typeById(type).caption)}</small><div class="tn">${nm}</div><div class="td">${esc(fmtDate(s.date))}</div>${deco(th, 'bottom')}</div>`}
-      <span class="tname">${esc(th.name)}</span>
+      <span class="tname">${esc(th.name)}</span><span class="tprice">${esc(priceOf(th.id))}</span>
     </button>`).join('');
   fitPreviews();
 }
@@ -217,14 +217,14 @@ F.addEventListener('submit', async (e) => {
       id = newId();
       await update(ref(db), {
         [`invites/${id}`]: { owner: uid, d: clean, created: now, updated: now },
-        [`meta/${id}`]: { owner: uid, status: 'draft', created: now, title: inviteTitle(d), type: d.type, date: d.date },
+        [`meta/${id}`]: { owner: uid, status: 'draft', created: now, title: inviteTitle(d), type: d.type, date: d.date, theme: d.theme || '' },
         [`users/${uid}/invites/${id}`]: now,
       });
       cur.id = id;
     } else {
       await update(ref(db), {
         [`invites/${id}/d`]: clean, [`invites/${id}/updated`]: now,
-        [`meta/${id}/title`]: inviteTitle(d), [`meta/${id}/date`]: d.date, [`meta/${id}/type`]: d.type,
+        [`meta/${id}/title`]: inviteTitle(d), [`meta/${id}/date`]: d.date, [`meta/${id}/type`]: d.type, [`meta/${id}/theme`]: d.theme || '',
       });
     }
     stack = ['home'];
@@ -262,36 +262,43 @@ async function openDetail(id) {
     const st = $('#d-status');
     st.textContent = meta.status === 'paid' ? 'Faol ✓' : meta.payReq ? 'To\'lov tekshirilmoqda' : 'Namuna';
     st.className = 'pill ' + (meta.status === 'paid' ? 'ok' : meta.payReq ? 'wait' : '');
-    renderPay(id, meta);
+    renderPay(id, meta, inv);
   }));
   detailUnsubs.push(onValue(ref(db, `rsvp/${id}`), (s) => renderRsvp(s.val() || {}), () => {}));
-  get(ref(db, `invites/${id}/d`)).then((s) => { inv = s.val(); });
+  get(ref(db, `invites/${id}/d`)).then((s) => { inv = s.val(); if (meta && !meta.theme && meta.status !== 'paid') renderPay(id, meta, inv); });
 }
 
-function renderPay(id, meta) {
+// Narx: premium shablon yoki oddiy
+const priceOf = (themeId) => (themeById(themeId || '').premium && themeId ? (cfg.pricePremium || cfg.price) : cfg.price) || '';
+function renderPay(id, meta, inv) {
   const box = $('#paybox');
   if (meta.status === 'paid') {
     box.innerHTML = `<div class="okbox"><b>🎉 Taklifnomangiz faol!</b><p>"NAMUNA" yozuvi olib tashlandi. Havolani mehmonlarga yuboring — ular javob qoldira oladi.</p></div>`;
     return;
   }
   const admin = (cfg.admin || '').replace(/^@/, '');
-  const card = cfg.card || '';
-  const msg = `Assalomu alaykum! Taklifnoma uchun to'lov qildim. Buyurtma kodi: ${id}`;
+  const themeId = meta.theme || (inv && inv.theme) || '';
+  const prem = !!(themeId && themeById(themeId).premium);
+  const price = priceOf(themeId);
+  const askMsg = `Assalomu alaykum! Taklifnoma uchun to'lov qilmoqchiman.\nBuyurtma kodi: ${id}\nShablon: ${prem ? '✦ Premium' : 'Oddiy'} — ${price}\nKarta raqamini yuboring.`;
+  const paidMsg = `Assalomu alaykum! To'lov qildim, chekni yuboryapman.\nBuyurtma kodi: ${id}\nSumma: ${price}`;
   box.innerHTML = `
     <h3>Yoqdimi? To'lov qiling 💳</h3>
     <p>Hozir taklifnomada <b>"NAMUNA"</b> yozuvi bor. To'lovdan so'ng yozuv olib tashlanadi va mehmonlar javob qoldira oladi.</p>
-    ${cfg.price ? `<div class="price">Narxi: <b>${esc(cfg.price)}</b></div>` : ''}
-    ${card ? `<div class="card"><div><small>Karta raqami</small><b>${esc(card)}</b>${cfg.cardOwner ? `<small>${esc(cfg.cardOwner)}</small>` : ''}</div><button class="btn small" id="c-card">Nusxalash</button></div>`
-      : '<p class="muted">Karta raqami tez orada qo\'shiladi. Hozircha admin bilan bog\'laning.</p>'}
-    <ol class="steps"><li>Kartaga to'lov qiling.</li><li>Chek (skrinshot)ni adminga yuboring. Buyurtma kodi: <b>${id}</b></li><li>Admin tasdiqlagach taklifnoma avtomatik faollashadi.</li></ol>
+    ${price ? `<div class="price">Narxi: <b>${esc(price)}</b>${prem ? ' <span class="pill">✦ Premium</span>' : ''}</div>` : ''}
+    <ol class="steps">
+      <li><b>"Karta raqamini so'rash"</b> tugmasini bosing — Telegram'da adminga tayyor xabar ochiladi.</li>
+      <li>Admin yuborgan kartaga <b>${esc(price || 'to\'lov')}</b> o'tkazing va chekni (skrinshot) yuboring.</li>
+      <li><b>"To'lov qildim"</b> ni bosing. Admin tasdiqlagach taklifnoma avtomatik faollashadi.</li>
+    </ol>
+    <p class="muted">Buyurtma kodi: <b>${id}</b></p>
     <div class="actions">
-      ${admin ? `<button class="btn" id="p-admin">✉️ Adminga yozish</button>` : ''}
-      <button class="btn ghost" id="p-done" ${meta.payReq ? 'disabled' : ''}>${meta.payReq ? '✓ Xabar berildi' : 'To\'lov qildim'}</button>
+      ${admin ? `<button class="btn" id="p-ask">💳 Karta raqamini so'rash</button>` : ''}
+      <button class="btn ghost" id="p-done" ${meta.payReq ? 'disabled' : ''}>${meta.payReq ? '✓ Xabar berildi — tekshirilmoqda' : '✅ To\'lov qildim'}</button>
     </div>`;
-  const cc = $('#c-card'); if (cc) cc.onclick = () => copy(card.replace(/\s/g, ''));
-  const pa = $('#p-admin'); if (pa) pa.onclick = () => openLink(`https://t.me/${admin}?text=${encodeURIComponent(msg)}`);
+  const pa = $('#p-ask'); if (pa) pa.onclick = () => openLink(`https://t.me/${admin}?text=${encodeURIComponent(askMsg)}`);
   $('#p-done').onclick = async () => {
-    try { await update(ref(db, `meta/${id}`), { payReq: Date.now() }); toast('Admin xabardor qilindi'); if (admin) openLink(`https://t.me/${admin}?text=${encodeURIComponent(msg)}`); }
+    try { await update(ref(db, `meta/${id}`), { payReq: Date.now() }); toast('Admin xabardor qilindi'); if (admin) openLink(`https://t.me/${admin}?text=${encodeURIComponent(paidMsg)}`); }
     catch { toast('Xatolik, qayta urinib ko\'ring'); }
   };
 }

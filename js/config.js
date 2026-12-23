@@ -13,9 +13,12 @@ window.TAKLIF_CONFIG = {
   // Taklifnoma havolalari shu manzildan boshlanadi
   siteUrl: "https://nargizaxon2601.github.io/taklifnoma-online/",
   // To'lov ma'lumotlari (bo'sh bo'lsa "tez orada" deb ko'rsatiladi)
-  price: "",           // masalan: "100 000 so'm"
-  card: "",            // masalan: "8600 1234 5678 9012"
-  cardOwner: "",       // masalan: "N. Karimova"
+  price: "15 000 so'm",          // oddiy shablon narxi
+  pricePremium: "25 000 so'm",   // ✦ Premium shablon narxi
+  // Karta raqami ilovada ko'rsatilmaydi: mijoz "Karta raqamini so'rash" tugmasi orqali
+  // adminga Telegram'da yozadi, admin kartani o'zi yuboradi.
+  card: "",
+  cardOwner: "",
   admin: "Kar1mova_n",           // admin Telegram username, @ belgisisiz
   telegram: { bot: "", app: "" }
 };
