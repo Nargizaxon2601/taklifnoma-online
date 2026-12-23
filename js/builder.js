@@ -98,7 +98,11 @@ function renderThemes() {
 }
 // Premium ko'rinishni karta kengligiga moslash
 const pvObs = 'ResizeObserver' in window ? new ResizeObserver((es) => es.forEach((e) => e.target.style.setProperty('--s', (e.contentRect.width / 390).toFixed(4)))) : null;
-function fitPreviews() { if (pvObs) document.querySelectorAll('.pmv').forEach((el) => pvObs.observe(el)); }
+// Ekrandan tashqaridagi kartalar animatsiyasini to'xtatib turish (telefon qizib ketmasligi uchun)
+const visObs = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('off', !e.isIntersecting)), { rootMargin: '100px' }) : null;
+function fitPreviews() {
+  document.querySelectorAll('.pmv').forEach((el) => { if (pvObs) pvObs.observe(el); if (visObs) { el.classList.add('off'); visObs.observe(el); } });
+}
 $('#themes').addEventListener('click', (e) => {
   const b = e.target.closest('.tcard'); if (!b) return;
   cur.d.theme = b.dataset.th;

@@ -186,3 +186,5 @@ body.w-lock { overflow: hidden; }
   font: 800 9.5px/1 Montserrat, sans-serif; letter-spacing: .08em; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
 .tcard.prem .tname::before { content: "✦ "; color: var(--ac); }
 .pmv .ic small { text-transform: none; letter-spacing: 0; font-family: inherit; }
+.pmv.off * { animation-play-state: paused !important; }
+.pmv .fbody, .pmv .fbody > * { animation: none !important; }
