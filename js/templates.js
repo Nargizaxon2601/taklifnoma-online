@@ -192,6 +192,12 @@ export const OPENINGS = [
 ];
 
 export const MUSIC = [
+  { id: 'sevgi', name: '✨ Sevgi baladasi' },
+  { id: 'oltin', name: '✨ Oltin lahza (kino)' },
+  { id: 'lofi', name: '✨ Kechki lo-fi' },
+  { id: 'sharqona', name: '✨ Sharqona bazm' },
+  { id: 'bayram', name: '✨ Bayram raqsi' },
+  { id: 'quvnoq', name: '✨ Quvnoq bolalik' },
   { id: 'kanon', name: 'Kanon (Pachelbel)' },
   { id: 'romantik', name: 'Romantik arpejjo' },
   { id: 'elise', name: 'Elizaga (Betxoven)' },
@@ -210,7 +216,7 @@ export function sample(type) {
   const d = new Date(Date.now() + 40 * 864e5); d.setHours(18, 0, 0, 0);
   const iso = new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
   return {
-    type: t.id, theme: 'oltin', opening: 'konvert', music: 'kanon',
+    type: t.id, theme: 'oltin', opening: 'konvert', music: t.pair ? 'sevgi' : t.id === 'tugilgan' || t.id === 'boshqa' ? 'bayram' : t.id === 'beshik' ? 'quvnoq' : 'sharqona',
     a: t.pair ? 'Aziz' : (t.id === 'beshik' ? 'Muhammadali' : t.id === 'sunnat' ? 'Abdulloh' : 'Malika'),
     b: t.pair ? 'Malika' : '', age: t.age ? (t.id === 'yubiley' ? '60' : '25') : '', title: t.title ? 'Bayram kechasi' : '',
     date: iso, venue: '"Navro\'z" to\'yxonasi', address: "Toshkent sh., Amir Temur ko'chasi, 1",
